@@ -100,6 +100,16 @@ related_formalizations:
       Source of the proof modules, by the same author (FleetPowerfulNumbers.lean and its import
       closure, 3010 modules). Ported here to Lean's module system; statements unchanged
       (PORTING.md).
+  - id: https://github.com/QuantQJ/kerr-lean/tree/99e57f1eef3d441b1f802ea106d55e2f0a1e99ee
+    relationship: adapts
+    note: >-
+      Earlier repository of the same author (not public). The modules under Kerr/ were copied
+      from it at this commit (2026-11-12) into weil-gaussian-lean. They prove the statement from
+      a hypothesis, the zero-free half-plane Re s > 7/8 (QuasiRH (7/8)): the Mertens bound, the
+      bound for the remainder of the divisor problem and the reduction to the powerful-number
+      estimate. In weil-gaussian-lean, FleetPowerfulNumbers.lean removes that hypothesis by
+      OpenAI's theorem (QuasiRHProved, QuasiRHWiring), which gives the statement submitted here
+      with no hypothesis.
 automation:
   methods:
     - method: agent

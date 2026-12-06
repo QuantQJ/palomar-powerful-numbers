@@ -1,0 +1,53 @@
+palomar-powerful-numbers
+Copyright 2025-2026 James Campbell Ross Stuart Kerr (QuantQJ)
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+Built on Mathlib (https://github.com/leanprover-community/mathlib4), Apache-2.0.
+
+The proof modules are a port to Lean's module system of 3010 files of
+https://github.com/QuantQJ/weil-gaussian-lean at commit
+4c72ebdd5a530f2b1439dd09662f430ac305eac0 (Apache-2.0). PORTING.md lists the rules of the port
+and every file that was changed beyond them. No statement was changed. Beyond the rules, two
+files were edited, both copied from PrimeNumberTheoremAnd: Kerr/PNT/PerronFormula.lean (an
+`import all` line added) and Kerr/PNT/MediumPNT.lean (one proof step rewritten); each says so in
+a comment before its `module` line. In 17 files of OpenAI's development, 25 unnamed private
+instances were made public and given generated names (rule 6 of PORTING.md). Most of the proof
+modules are third-party code:
+
+- OAI/NumberTheory/ (2924 files): OpenAI `math` (https://github.com/openai/math), commit
+  4eaee87548250b2682affda7d05d947c05554bae, directory lean/OAI/. Copyright (c) OpenAI. Apache
+  License, Version 2.0. This is the import closure of
+  lean/OAI/NumberTheory/DirichletL/Nonvanishing.lean (theorem
+  OAI.riemannZeta_ne_zero_of_seven_eighths_lt_re), under its original module names. Changes made
+  in the source repository: ported from Lean v4.34.1 to Lean/Mathlib v4.35.0; each file modified
+  there lists its changes in its header. Changes made here: the port to the module system.
+
+- OAI/Vendor/PrimeNumberTheoremAnd/ (4 files): PrimeNumberTheoremAnd
+  (https://github.com/AlexKontorovich/PrimeNumberTheoremAnd), commit
+  c39a751132c88b6e8080b74c74023fd95b3d8be0, with OpenAI's compatibility patch
+  lean/patches/PrimeNumberTheoremAnd-lean4341.patch. Copyright (c) Alex Kontorovich and the
+  PrimeNumberTheoremAnd contributors. Apache License, Version 2.0. Modules renamed
+  PrimeNumberTheoremAnd.* -> OAI.Vendor.PrimeNumberTheoremAnd.* (in OpenAI's repository).
+
+- OAI/Vendor/RellichKondrachov/ (15 files): rellich-kondrachov
+  (https://github.com/abenenson/rellich-kondrachov), commit
+  70f85d4c1bf99c6e7d61e8be4daa6f3664d08d23, with OpenAI's compatibility patch
+  lean/patches/rellich-kondrachov-lean4341.patch. Copyright (c) 2026 Adam Benenson. Apache
+  License, Version 2.0. Modules renamed RellichKondrachov.* -> OAI.Vendor.RellichKondrachov.*.
+
+- Kerr/PNT/ (21 files): copied from PrimeNumberTheoremAnd
+  (https://github.com/AlexKontorovich/PrimeNumberTheoremAnd), Apache-2.0, (c) the
+  PrimeNumberTheoremAnd contributors (Kontorovich, Tao et al.). Kerr/PNT/Sobolev, Fourier and
+  SmoothExistence are wrapped in namespace KerrPNTV (and ZetaBounds/MediumPNT open it) so that
+  they do not clash with the copy under OAI/Vendor/.
+
+Kerr/NumberTheory/, Kerr/Zeta/ and the modules at the top level are (c) James Campbell Ross
+Stuart Kerr (QuantQJ), Apache-2.0.
+
+Challenge.lean, Solution.lean, Statements.lean, FleetPowerfulNumbers.lean and
+Kerr/NumberTheory/PowerfulNumbers*.lean contain definitions (with docstrings) and one theorem
+statement copied from google-deepmind/formal-conjectures
+(https://github.com/google-deepmind/formal-conjectures), files
+FormalConjecturesForMathlib/Data/Nat/Full.lean and
+FormalConjectures/Wikipedia/PowerfulNumbersDensity.lean, Apache-2.0,
+Copyright 2026 The Formal Conjectures Authors.

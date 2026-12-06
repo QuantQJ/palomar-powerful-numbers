@@ -1,0 +1,165 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: "Powerful numbers: an error term below x^(1/6) in the Bateman-Grosswald formula"
+  description: >-
+    A Lean 4 / Mathlib proof of the statement PowerfulNumbersDensity.error_term_improvement of
+    google-deepmind/formal-conjectures (FormalConjectures/Wikipedia/PowerfulNumbersDensity.lean):
+    there is delta > 0 such that Q(x) = (zeta(3/2)/zeta(3)) x^(1/2) + (zeta(2/3)/zeta(2)) x^(1/3)
+    + O(x^(1/6 - delta)), where Q(x) is the number of powerful integers n with 1 <= n <= x (every
+    prime dividing n divides it at least twice). The proof rests on OpenAI's Lean proof that the
+    Riemann zeta function has no zero with real part greater than 7/8 (openai/math, theorem
+    OAI.riemannZeta_ne_zero_of_seven_eighths_lt_re), which is included in this repository together
+    with the libraries it vendors; 2943 of the 3010 proof modules are that third-party code. The
+    part by the author of this repository derives from the zero-free half-plane the bound
+    M(x) = O(x^(7/8 + epsilon)) for the Mertens function, proves the bound O(y^(3/20)) for the
+    remainder in the count of pairs (a, c) with a^2 c^3 <= y, and combines the two. The argument
+    gives delta = 1/3840, which is also proved as an explicit statement in Verify.lean. The
+    theorem has no hypothesis.
+  authors:
+    - James Campbell Ross Stuart Kerr
+  responsible_maintainers:
+    - James Campbell Ross Stuart Kerr
+  license: Apache-2.0
+classification:
+  arxiv:
+    - math.NT
+  msc2020:
+    - 11N25
+    - 11M26
+sources:
+  - title: "On a theorem of Erdős and Szekeres"
+    authors:
+      - P. T. Bateman
+      - E. Grosswald
+    id: doi:10.1215/ijm/1255380836
+    type: paper
+    location: "Illinois J. Math. 2 (1958), 88-98"
+    relationship: background
+    note: >-
+      The two-term formula for Q(x) with error term O(x^(1/6)). The statement proved here lowers
+      the exponent 1/6.
+  - title: "The Quasi-Riemann Hypothesis: A Zero-Free Half-Plane Re(s)>7/8"
+    authors:
+      - OpenAI
+    id: "OAI:The-Quasi-Riemann-Hypothesis-September-30-2026"
+    type: paper
+    location: "Preprint, 30 September 2026; https://github.com/openai/math"
+    relationship: background
+    note: >-
+      The zero-free half-plane on which the proof rests. Its Lean proof (openai/math) is included
+      in this repository under OAI/.
+  - title: "FormalConjectures/Wikipedia/PowerfulNumbersDensity.lean"
+    authors:
+      - The Formal Conjectures Authors
+    id: https://github.com/google-deepmind/formal-conjectures/blob/3c015386985e74819d9e30929dda3ed181f2d08e/FormalConjectures/Wikipedia/PowerfulNumbersDensity.lean
+    type: other
+    location: "error_term_improvement, lines 88-91"
+    relationship: formalizes
+    note: >-
+      The formal statement proved here. The Lean proof was written against this statement.
+related_formalizations:
+  - id: https://github.com/google-deepmind/formal-conjectures/blob/3c015386985e74819d9e30929dda3ed181f2d08e/FormalConjectures/Wikipedia/PowerfulNumbersDensity.lean
+    relationship: builds-on
+    note: >-
+      Source of the statement. Q, A, B and the statement error_term_improvement (lines 44-56 and
+      88-91), and Nat.Full, Nat.Powerful from FormalConjecturesForMathlib/Data/Nat/Full.lean
+      (lines 27-31 and 54-59) are copied into Challenge.lean; the attribute line of the theorem
+      is omitted, the import is Mathlib, and the docstring of the theorem is replaced.
+  - id: https://github.com/openai/math/tree/4eaee87548250b2682affda7d05d947c05554bae
+    relationship: builds-on
+    note: >-
+      OpenAI's Lean proof of riemannZeta s ≠ 0 for Re s > 7/8. The import closure of
+      lean/OAI/NumberTheory/DirichletL/Nonvanishing.lean (2943 modules including the vendored
+      libraries) is included under OAI/, ported to Lean v4.35.0 and to the module system. It
+      contains no result about powerful numbers.
+  - id: https://github.com/AlexKontorovich/PrimeNumberTheoremAnd/tree/c39a751132c88b6e8080b74c74023fd95b3d8be0
+    relationship: builds-on
+    note: >-
+      PrimeNumberTheoremAnd (A. Kontorovich, T. Tao and contributors). 21 modules are copied under
+      Kerr/PNT and used for the Mertens bound; 4 modules are vendored by OpenAI under OAI/Vendor.
+  - id: https://github.com/ChironTheCentaur/rh-lab-powerful-numbers
+    relationship: independent
+    note: >-
+      Skyler Niedzielski. Lean proofs of asymptotic_erdos_szekeres and
+      asymptotic_bateman_grosswald of the same formal-conjectures file, and of the conclusion of
+      error_term_improvement under the hypothesis RiemannHypothesis with delta = 1/294
+      (error_term_improvement_of_RH, 2026-11-26). Earlier than this package for the conditional
+      statement; the statement proved here has no hypothesis. Not compared in Lean with this one.
+  - id: https://lefttosolve.com/p/PowerfulNumbersDensity.error_term_improvement
+    relationship: independent
+    note: >-
+      lefttosolve. Reduction of the statement to a power saving for the Mertens function by
+      @ppleskov; reduction of that to a zero-free half-plane and an analytic step by @Katsurado;
+      open pull request for the analytic step by @apullin; proofs of the two asymptotic formulas
+      by @senamakel, @Genbox, @kernl and @Vigants. No proof of error_term_improvement is listed
+      there as of 2026-12-05.
+  - id: https://github.com/QuantQJ/weil-gaussian-lean/tree/4c72ebdd5a530f2b1439dd09662f430ac305eac0
+    relationship: adapts
+    note: >-
+      Source of the proof modules, by the same author (FleetPowerfulNumbers.lean and its import
+      closure, 3010 modules). Ported here to Lean's module system; statements unchanged
+      (PORTING.md).
+automation:
+  methods:
+    - method: agent
+      models: ["OpenAI Codex (model version not recorded)", "Claude (via Claude Code)"]
+      framework: "n/a"
+      tool_setup: >-
+        Proof development of the author's modules (Kerr/NumberTheory, Kerr/Zeta, top level; in
+        QuantQJ/weil-gaussian-lean): AI coding agents working in a local Lean 4 / Mathlib
+        checkout, directed by the author. The modules under OAI/ are OpenAI's; see their
+        repository for how they were produced.
+    - method: agent
+      models:
+        - Claude Fable 5.2
+      framework: Claude Code
+      tool_setup: >-
+        Packaging only: the port of the 3010 modules to Lean's module system (PORTING.md),
+        Challenge.lean, Solution.lean, Statements.lean, Verify.lean, the metadata files and the
+        build record in verification/.
+  notes: >-
+    A mix of human direction and AI agents. The Lean proof was written by AI coding agents and
+    compiled locally.
+status:
+  scope: >-
+    One theorem, PowerfulNumbersDensity.error_term_improvement. The other statements of the
+    formal-conjectures file (asymptotic_erdos_szekeres, asymptotic_bateman_grosswald) are out of
+    scope.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  main_results:
+    - declaration: PowerfulNumbersDensity.error_term_improvement
+      file: Solution.lean
+      sorry_count: 0
+      axioms:
+        - propext
+        - Classical.choice
+        - Quot.sound
+      comparator_config: comparator.json
+fidelity:
+  divergences: >-
+    None relative to the formal-conjectures statement: the definitions Nat.Full, Nat.Powerful, Q,
+    A, B and the theorem statement are copied character for character; the docstring of the
+    theorem is replaced by a description of the statement. Relative to the informal statement,
+    the choices are those of formal-conjectures: Q(x) counts positive integers n <= x for real x,
+    the constants are the real parts of Mathlib's riemannZeta at 3/2, 3, 2/3 and 2 (zeta(2/3) by
+    analytic continuation), and the error term is Mathlib's =O along atTop.
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    Mechanical checks recorded in verification/: full build, axioms of the theorem, comparison of
+    the Challenge text with the upstream files, comparison of the elaborated Challenge and
+    Solution statements. Comparator itself was not run locally. The Lean proof has not been
+    reviewed by a third party.
+acknowledgements: >-
+  Built on Lean 4 and Mathlib. The statement is from google-deepmind/formal-conjectures
+  (Apache-2.0, The Formal Conjectures Authors). The zero-free half-plane and its Lean proof are
+  OpenAI's (openai/math, Apache-2.0). Kerr/PNT is from PrimeNumberTheoremAnd (Apache-2.0);
+  OAI/Vendor/RellichKondrachov is from rellich-kondrachov by Adam Benenson (Apache-2.0).

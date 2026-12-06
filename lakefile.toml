@@ -1,0 +1,53 @@
+name = "powerfulNumbersPalomar"
+defaultTargets = ["PowerfulNumbers"]
+
+[leanOptions]
+autoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.35.0"
+
+[[lean_lib]]
+name = "PowerfulNumbers"
+globs = [
+  "Challenge",
+  "ContourShift",
+  "ExpSumLowerBound",
+  "ExplicitFormula",
+  "FiniteZeros",
+  "FleetPowerfulNumbers",
+  "GaussianTest",
+  "HorizontalDecay",
+  "Jensen",
+  "LogDerivResidue",
+  "OffLineDetection",
+  "PrincipalPartDischarge",
+  "QuasiRHProved",
+  "QuasiRHWiring",
+  "RealSideBound",
+  "RectangleResidue",
+  "RectangleWinding",
+  "Reduction",
+  "Residue",
+  "Solution",
+  "Statements",
+  "StripWidthDependency",
+  "TestFunctions",
+  "Verify",
+  "ZeroDensity",
+  "ZeroDensityUnconditional",
+  "ZeroSumConvergence",
+  "ZeroSumLimit",
+  "ZeroSymmetry",
+  "ZerosCountable",
+  "ZetaConj",
+  "ZetaGrowth",
+  "ZetaGrowthNeg",
+  "ZetaLogDerivPole",
+  "ZetaLowerBound",
+  "ZetaStrip",
+  "Kerr.+",
+  "OAI.+",
+]

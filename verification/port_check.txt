@@ -1,0 +1,11 @@
+3010 modules ported; already in the module system (copied unchanged): ['Kerr.PNT.EulerMaclaurin']
+files with added imports (rule 4): 126 | lines added: 7108
+files with the two options (rule 5): 155
+private instances made public and named (rule 6): 25 in 17 files
+author name written in full (rule 8): 11 files
+individual edits: import all in 1 files; replacements in 1 files
+closure of FleetPowerfulNumbers in source: 3010 modules, 552708 lines
+.lean modules here (outside verification/): 3014 | not in closure and not own: [] | closure modules missing here: []
+files that differ from a fresh run of the port on the source: []
+.lean files: 3016 | without module header: [] | over 10,000 lines: [] | longest: 4600 lines
+keyword hits outside comments: [('Challenge.lean', 'sorry')]

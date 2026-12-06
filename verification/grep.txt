@@ -1,0 +1,19 @@
+QuasiRHWiring.lean:11:The external input is carried as a **hypothesis**, never an `axiom`: every theorem
+QuasiRHWiring.lean:25:30 Sep 2026. Stated, not assumed-as-axiom. -/
+ZeroDensityUnconditional.lean:24:project's own standard-axiom theorems.
+ZeroDensityUnconditional.lean:26:No `sorry`, no custom axioms.
+ExplicitFormula.lean:36:No `sorry`, no custom axioms.
+FiniteZeros.lean:29:Nothing about the *location* of the zeros is claimed. No `sorry`, no axioms,
+ZetaGrowth.lean:33:Every theorem is unconditional: no `sorry`, no hypotheses, no axioms beyond Mathlib's
+ZerosCountable.lean:32:Nothing about the *location* of the zeros is claimed. No `sorry`, no axioms.
+Reduction.lean:46:No `sorry`, no custom axioms.
+ZetaConj.lean:27:Nothing is assumed; nothing is left unproven. No `sorry`, no axioms.
+TestFunctions.lean:40:No `sorry`, no custom axioms.
+Challenge.lean:96:  sorry
+Kerr/Zeta/Conjugation.lean:132:Nothing is assumed; nothing is left unproven. No `sorry`, no axioms.
+Kerr/Zeta/FunctionalEquation.lean:12:definitions and ~30 theorems, most with `sorry`. This module keeps the source's definitions and
+Kerr/Zeta/ClassicalResults.lean:130:* `weil_explicit_formula {f} (hf : sorry) : ∑ ρ in (zerosUpTo sorry), f ρ.ρ =
+Kerr/Zeta/ClassicalResults.lean:131:  ∑ p in (Finset.range sorry).filter Nat.Prime, sorry + sorry` — the statement itself has holes;
+Kerr/Zeta/ClassicalResults.lean:133:* `axiom a0_platt : VerifiedZero := { ρ := 1/2 + 2501 i, isZero := by sorry, … }` — labelled
+Kerr/NumberTheory/PowerfulNumbers/QuasiRH.lean:15:used here only as a named hypothesis (nothing in this repo proves or assumes it as an axiom).
+Kerr/PNT/PerronFormula.lean:463:--   sorry

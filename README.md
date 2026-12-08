@@ -109,6 +109,11 @@ named in `NOTICE` for the rest. The Lean development was prepared with the assis
 systems; every formal statement is checked by the Lean kernel. The port to the module system and
 the packaging files of this repository were produced with an AI coding agent (Claude Code).
 
+## Feedback
+
+- If you know an earlier statement, proof or formalization of a result here, please [open an issue](https://github.com/QuantQJ/palomar-powerful-numbers/issues/new) with the reference.
+- Reports of an error, a gap in a proof, or a statement that does not say what this README claims are welcome the same way.
+
 ## License
 
 Apache-2.0 (`LICENSE`). Third-party text is credited in `NOTICE`.
